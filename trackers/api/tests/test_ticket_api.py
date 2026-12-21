@@ -26,12 +26,14 @@ from ...models import (
     Ticket,
     Version,
 )
+from .auth import authenticate_client
 
 
 class TicketApiTest(APITestCase):
     """Tests for ticket API"""
 
     def setUp(self):
+        authenticate_client(self.client)
         self.product = Product.objects.create(prefix="BH", name="Bloodhound")
         self.record1 = Ticket.objects.create(product=self.product, summary="BH #1")
         self.record2 = Ticket.objects.create(product=self.product, summary="BH #2")
@@ -169,6 +171,7 @@ class ComponentApiTest(APITestCase):
     """Tests for component API"""
 
     def setUp(self):
+        authenticate_client(self.client)
         self.product = Product.objects.create(prefix="BH", name="Bloodhound")
         self.record1 = Component.objects.create(
             product=self.product, name="Component 1"
@@ -300,6 +303,7 @@ class MilestoneApiTest(APITestCase):
     """Tests for milestone API"""
 
     def setUp(self):
+        authenticate_client(self.client)
         self.product = Product.objects.create(prefix="BH", name="Bloodhound")
         self.record1 = Milestone.objects.create(
             product=self.product, name="Milestone 1"
@@ -430,6 +434,7 @@ class VersionApiTest(APITestCase):
     """Tests for component API"""
 
     def setUp(self):
+        authenticate_client(self.client)
         self.product = Product.objects.create(prefix="BH", name="Bloodhound")
         self.record1 = Version.objects.create(product=self.product, name="Version 1")
         self.record2 = Version.objects.create(product=self.product, name="Version 2")

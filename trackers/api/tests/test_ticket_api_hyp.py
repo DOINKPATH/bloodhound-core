@@ -22,6 +22,7 @@ from rest_framework.test import APIClient, APIRequestFactory
 from rest_framework import status
 
 from ...models import Product
+from .auth import authenticate_client
 
 name_st = (
     st.text(
@@ -42,6 +43,7 @@ class CommonAPIPropertiesTestCase(TestCase):
 
     def setUp(self):
         self.client = APIClient()
+        authenticate_client(self.client)
         self.factory = APIRequestFactory()
         self.product = Product.objects.create(prefix="BH", name="Bloodhound")
         self.list_uri = reverse(self.list_view_name, kwargs={"product_prefix": "BH"})
@@ -56,6 +58,9 @@ class NameTestsMixin:
             "description": "Example Description",
         }
 
+        if not hasattr(self.client, "force_authenticate"):
+            self.client = APIClient()
+        authenticate_client(self.client)
         response = self.client.post(self.list_uri, data)
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)

@@ -20,12 +20,14 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 
 from ...models import Product
+from .auth import authenticate_client
 
 
 class ProductsApiTest(APITestCase):
     """Test for GET all products API"""
 
     def setUp(self):
+        authenticate_client(self.client)
         self.ally = Product.objects.create(prefix="ALY", name="Project Alice")
         self.bob = Product.objects.create(prefix="BOB", name="Project Robert")
 
@@ -114,3 +116,12 @@ class ProductsApiTest(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+
+
+class ProductsApiAuthTest(APITestCase):
+    def test_anonymous_product_list_is_rejected(self):
+        response = self.client.get(reverse("product-list"))
+        self.assertIn(
+            response.status_code,
+            (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN),
+        )

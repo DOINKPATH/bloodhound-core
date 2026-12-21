@@ -39,6 +39,7 @@ class HomePageViewTest(SeleniumTestCase):
         self.browser.get("http://localhost:8000")
 
         self.assertIn("Bloodhound", self.browser.title)
+        self.assertIn("Sign in", self.browser.page_source)
 
 
 class ApiHomePageViewTest(SeleniumTestCase):
