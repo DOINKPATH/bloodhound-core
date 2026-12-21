@@ -28,19 +28,21 @@ schema_view = get_schema_view(
         title="Bloodhound Core API",
         default_version="v1",
     ),
-    public=True,
-    permission_classes=(permissions.AllowAny,),
+    public=False,
+    permission_classes=(permissions.IsAuthenticated,),
 )
 
 
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class = serializers.UserSerializer
+    permission_classes = (permissions.IsAdminUser,)
 
 
 class GroupViewSet(viewsets.ModelViewSet):
     queryset = Group.objects.all()
     serializer_class = serializers.GroupSerializer
+    permission_classes = (permissions.IsAdminUser,)
 
 
 class ProductViewSet(viewsets.ModelViewSet):

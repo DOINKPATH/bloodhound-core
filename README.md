@@ -148,6 +148,12 @@ Entering the password twice on prompting is currently required. If the options
 for `--username` and `--email` are skipped, the command will request these
 details first.
 
+The product UI and REST API require a signed-in account. After creating a
+superuser, open `/accounts/login/` or `/admin/`. Unauthenticated browser
+requests redirect to the login page; API requests return HTTP 401.
+User and group administration through `/api/users/` and `/api/groups/`
+requires a staff account. The `is_staff` flag is read-only on the user API.
+
 ## Running the development server:
 
 ```

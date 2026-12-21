@@ -15,8 +15,10 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
-from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
 
 
+@login_required
 def home(request):
-    return HttpResponse("<html><title>Bloodhound Trackers</title></html>")
+    return render(request, "home.html")

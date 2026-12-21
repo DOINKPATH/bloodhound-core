@@ -71,6 +71,7 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = User
         fields = ("url", "username", "email", "is_staff")
+        read_only_fields = ("is_staff",)
 
 
 class GroupSerializer(serializers.HyperlinkedModelSerializer):
