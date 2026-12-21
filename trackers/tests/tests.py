@@ -43,3 +43,20 @@ class HomePageTest(TestCase):
         response = self.client.get(reverse("login"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Sign in to Bloodhound")
+
+    def test_login_form_preserves_next_redirect(self):
+        User.objects.create_user(username="tracker", password="tracker-pass")
+        login_page = self.client.get("/accounts/login/?next=/admin/")
+        self.assertContains(login_page, 'name="next"')
+        self.assertContains(login_page, 'value="/admin/"')
+
+        response = self.client.post(
+            "/accounts/login/",
+            {
+                "username": "tracker",
+                "password": "tracker-pass",
+                "next": "/admin/",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], "/admin/")

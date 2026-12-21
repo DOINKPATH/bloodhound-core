@@ -46,7 +46,10 @@ class ApiHomePageViewTest(SeleniumTestCase):
     def test_user_can_see_api_homepage(self):
         self.browser.get("http://localhost:8000/api")
 
-        self.assertIn("Api Root", self.browser.title)
+        self.assertIn(
+            "Authentication credentials were not provided.",
+            self.browser.page_source,
+        )
 
 
 if __name__ == "__main__":

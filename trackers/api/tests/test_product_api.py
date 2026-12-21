@@ -121,7 +121,4 @@ class ProductsApiTest(APITestCase):
 class ProductsApiAuthTest(APITestCase):
     def test_anonymous_product_list_is_rejected(self):
         response = self.client.get(reverse("product-list"))
-        self.assertIn(
-            response.status_code,
-            (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN),
-        )
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)

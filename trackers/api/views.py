@@ -36,11 +36,13 @@ schema_view = get_schema_view(
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class = serializers.UserSerializer
+    permission_classes = (permissions.IsAdminUser,)
 
 
 class GroupViewSet(viewsets.ModelViewSet):
     queryset = Group.objects.all()
     serializer_class = serializers.GroupSerializer
+    permission_classes = (permissions.IsAdminUser,)
 
 
 class ProductViewSet(viewsets.ModelViewSet):
